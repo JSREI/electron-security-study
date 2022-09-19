@@ -12,6 +12,8 @@
 
 ## 第二部分：[Electron逆向基础知识学习](002.%20The%20Basics%20of%20Electron%20Reverse)
 
+[Electron程序特征识别](002.%20The%20Basics%20of%20Electron%20Reverse%2FElectron%E7%A8%8B%E5%BA%8F%E7%89%B9%E5%BE%81%E8%AF%86%E5%88%AB)
+
 [asar资源文件解包调试](002.%20The%20Basics%20of%20Electron%20Reverse%2Fasar%E8%B5%84%E6%BA%90%E6%96%87%E4%BB%B6%E8%A7%A3%E5%8C%85%E8%B0%83%E8%AF%95)
 
 [Electron  ssl pinning & ssl unpinning](002.%20The%20Basics%20of%20Electron%20Reverse%2FElectron%20%20ssl%20pinning%20%26%20ssl%20unpinning)
