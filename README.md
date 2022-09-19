@@ -24,7 +24,7 @@
 
 [Electron调试工具Debugtron](002.%20The%20Basics%20of%20Electron%20Reverse%2FElectron%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7Debugtron)
 
-
+[Electron远程调试](002.%20The%20Basics%20of%20Electron%20Reverse%2FElectron%E8%BF%9C%E7%A8%8B%E8%B0%83%E8%AF%95)
 
 
 
