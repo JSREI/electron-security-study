@@ -40,15 +40,15 @@
 
 
 
-
-
-
-
 https://xz.aliyun.com/t/6998
 
 https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-1000006
 
 
+
+## 第五部分：Electron代码保护
+
+探讨一些Electron的代码保护方案。
 
 
 
