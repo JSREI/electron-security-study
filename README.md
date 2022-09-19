@@ -26,6 +26,8 @@
 
 [Electron远程调试](002.%20The%20Basics%20of%20Electron%20Reverse%2FElectron%E8%BF%9C%E7%A8%8B%E8%B0%83%E8%AF%95)
 
+[Electron逆向调试之源码调试](002.%20The%20Basics%20of%20Electron%20Reverse%2FElectron%E9%80%86%E5%90%91%E8%B0%83%E8%AF%95%E4%B9%8B%E6%BA%90%E7%A0%81%E8%B0%83%E8%AF%95)
+
 
 
 ## 第三部分：Electron破解练习
