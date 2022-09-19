@@ -1,10 +1,10 @@
 
 
-# Electron文件结构
+# Electron打包文件结构
 
 
 
-# 一、Electron打包出来的文件的结构
+一、Electron打包出来的文件的结构
 
 将electron打包出来的exe文件修改为zip后缀，并用压缩文件解压，观察解压出来的结构：
 ![4](README.assets/784924-20210117222925958-991766404.jpg)
