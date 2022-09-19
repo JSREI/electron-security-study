@@ -4,11 +4,11 @@
 
 # 第一部分：[Electron开发基础知识学习](001. The Basics of Electron Development)
 
-[Electron笔记之Hello，World](001. The Basics of Electron Development\Electron笔记之Hello，World)
+[Electron笔记之Hello，World](./001. The Basics of Electron Development\Electron笔记之Hello，World)
 
-[Electron笔记之打包发布程序](001. The Basics of Electron Development\Electron笔记之打包发布程序)
+[Electron笔记之打包发布程序](./001. The Basics of Electron Development\Electron笔记之打包发布程序)
 
-[Electron笔记之进程间通信](001. The Basics of Electron Development\Electron笔记之进程间通信)
+[Electron笔记之进程间通信](./001. The Basics of Electron Development\Electron笔记之进程间通信)
 
 # 第二部分：Electron逆向基础知识学习
 
