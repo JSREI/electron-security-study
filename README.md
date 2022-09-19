@@ -12,6 +12,10 @@
 
 # 第二部分：Electron逆向基础知识学习
 
+[asar资源文件解包调试](002.%20The%20Basics%20of%20Electron%20Reverse%5Casar%E8%B5%84%E6%BA%90%E6%96%87%E4%BB%B6%E8%A7%A3%E5%8C%85%E8%B0%83%E8%AF%95)
+
+
+
 
 
 # 第三部分：Electron破解练习
