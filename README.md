@@ -10,9 +10,13 @@
 
 [Electron笔记之进程间通信](001.%20The%20Basics%20of%20Electron%20Development%2FElectron%E7%AC%94%E8%AE%B0%E4%B9%8B%E8%BF%9B%E7%A8%8B%E9%97%B4%E9%80%9A%E4%BF%A1)
 
-# 第二部分：Electron逆向基础知识学习
+# 第二部分：[Electron逆向基础知识学习](002.%20The%20Basics%20of%20Electron%20Reverse)
 
 [asar资源文件解包调试](002.%20The%20Basics%20of%20Electron%20Reverse%2Fasar%E8%B5%84%E6%BA%90%E6%96%87%E4%BB%B6%E8%A7%A3%E5%8C%85%E8%B0%83%E8%AF%95)
+
+[Electron  ssl pinning & ssl unpinning](002.%20The%20Basics%20of%20Electron%20Reverse%2FElectron%20%20ssl%20pinning%20%26%20ssl%20unpinning)
+
+
 
 
 
@@ -20,7 +24,7 @@
 
 # 第三部分：Electron破解练习
 
-
+[StarUML](https://github.com/CC11001100/StarUML-electron-RE)
 
 
 
