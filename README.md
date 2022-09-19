@@ -4,7 +4,7 @@
 
 # 第一部分：[Electron开发基础知识学习]("001. The Basics of Electron Development")
 
-[Electron笔记之Hello，World](001. The Basics of Electron Development/Electron笔记之Hello，World)
+[Electron笔记之Hello，World](001.%20The%20Basics%20of%20Electron%20Development/Electron笔记之Hello，World)
 
 [Electron笔记之打包发布程序](001. The Basics of Electron Development/Electron笔记之打包发布程序)
 
