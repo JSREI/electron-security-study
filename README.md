@@ -1,5 +1,9 @@
 # Electron安全（逆向、漏洞等）学习笔记
 
+> 在线阅读：<https://jsrei.github.io/electron-security-study/>
+>
+> 网页版把下面这些笔记做成了带目录、可搜索的站点，并补充了进程模型、asar 结构、安全配置、代码保护方案等交互式图解。正文仍以各目录下的 README 为准，站点内容由它们自动生成（构建与部署见 [SITE.md](SITE.md)）。
+
 
 
 ## 第一部分：[Electron开发基础知识学习](001.%20The%20Basics%20of%20Electron%20Development)

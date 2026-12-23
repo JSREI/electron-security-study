@@ -1,0 +1,501 @@
+/** 站点的全局样式：主题变量、布局、Markdown 排版、可视化基础样式 */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f7f9fc;
+  --surface: #ffffff;
+  --border: rgba(5, 5, 5, 0.08);
+  --text: #1b1f24;
+  --text-muted: #6b7280;
+  --viz-fill: #ffffff;
+  --viz-panel-fill: #fafbfc;
+  --viz-panel-stroke: rgba(5, 5, 5, 0.1);
+  --viz-text: #24292f;
+  --viz-muted: #6b7280;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
+  --radius: 14px;
+  --code-bg: #f6f8fa;
+}
+
+[data-theme='dark'] {
+  --bg: #0f1115;
+  --bg-soft: #14171d;
+  --surface: #161a21;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #e6e9ee;
+  --text-muted: #9aa4b2;
+  --viz-fill: #1a1f28;
+  --viz-panel-fill: #171b22;
+  --viz-panel-stroke: rgba(255, 255, 255, 0.14);
+  --viz-text: #e6e9ee;
+  --viz-muted: #9aa4b2;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --code-bg: #12161d;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre,
+.mono {
+  font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
+}
+
+/* ---------- 布局 ---------- */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 288px;
+  flex: 0 0 288px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-soft);
+  padding: 18px 14px 40px;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.content {
+  padding: 32px 28px 64px;
+  /* min() 让 max-width 在大屏生效，同时不超出容器（flex 子项默认会被内容撑开） */
+  width: min(980px, 100%);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 16px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  background: linear-gradient(135deg, #1677ff, #13c2c2);
+  box-shadow: 0 4px 12px rgba(22, 119, 255, 0.32);
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ---------- 首页 ---------- */
+
+.hero {
+  position: relative;
+  border-radius: 20px;
+  padding: 40px 36px;
+  margin-bottom: 28px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(900px 320px at 12% -10%, rgba(22, 119, 255, 0.16), transparent 60%),
+    radial-gradient(700px 300px at 92% 0%, rgba(19, 194, 194, 0.16), transparent 60%),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.hero h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 640px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  background: var(--surface);
+}
+
+.stat-num {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.section-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  overflow: hidden;
+}
+
+.section-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent, #1677ff);
+}
+
+.section-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.section-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.section-card .meta {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 14px;
+}
+
+/* ---------- 文章页 ---------- */
+
+.breadcrumb {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.article-head {
+  border-left: 3px solid var(--accent, #1677ff);
+  padding-left: 16px;
+  margin-bottom: 26px;
+}
+
+.article-head h1 {
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.article-head .meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.prose {
+  font-size: 15.2px;
+  line-height: 1.85;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  scroll-margin-top: 80px;
+}
+
+.prose h2 {
+  font-size: 21px;
+  margin: 34px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose h3 {
+  font-size: 17px;
+  margin: 26px 0 10px;
+}
+
+.prose p {
+  margin: 12px 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin: 14px 0;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.prose img:hover {
+  transform: scale(1.01);
+}
+
+.prose code {
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.88em;
+  border: 1px solid var(--border);
+}
+
+.prose pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 22px;
+}
+
+.prose li {
+  margin: 6px 0;
+}
+
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+  margin: 14px 0;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.prose th {
+  background: var(--bg-soft);
+}
+
+.prose a {
+  color: #1677ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(22, 119, 255, 0.35);
+}
+
+.prose a:hover {
+  border-bottom-color: #1677ff;
+}
+
+/* ---------- 可视化 ---------- */
+
+.viz {
+  margin: 26px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.viz-canvas {
+  padding: 14px 14px 0;
+  color: var(--viz-text);
+}
+
+.viz figcaption {
+  padding: 12px 18px 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.viz-legend {
+  display: flex;
+  gap: 18px;
+  font-size: 11.5px;
+  color: var(--viz-muted);
+  padding: 4px 6px 10px;
+}
+
+.viz-legend .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.viz-pulse {
+  animation: viz-pulse 1.4s ease-out infinite;
+}
+
+/* 图表高亮的脉冲环：只做透明度变化，避免溢出画布 */
+.viz-pulse-ring {
+  animation: viz-pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes viz-pulse-ring {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes viz-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* 图片灯箱 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(8, 10, 14, 0.86);
+  display: grid;
+  place-items: center;
+  padding: 4vh 4vw;
+  cursor: zoom-out;
+  animation: fade 0.18s ease;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 92vh;
+  border-radius: 8px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+  .content {
+    padding: 22px 16px 56px;
+  }
+  .hero {
+    padding: 28px 22px;
+  }
+  .stat-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .topbar {
+    padding: 10px 14px;
+  }
+}

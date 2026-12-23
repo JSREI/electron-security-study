@@ -1,2 +1,10 @@
-**/node_modules
+node_modules
+dist
 *.exe
+.DS_Store
+.vite
+
+# 构建时由 scripts/sync-content.mjs 从各 README 生成的产物，不入库
+src/content/pages
+src/content/manifest.json
+public/content-assets
