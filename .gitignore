@@ -8,3 +8,6 @@ dist
 src/content/pages
 src/content/manifest.json
 public/content-assets
+
+# statusline 的项目级 URL 声明（可能含内网地址，按 skill 建议不入库）
+server-url.txt
